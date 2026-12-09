@@ -1,6 +1,7 @@
 
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import EventCard from "../components/EventCard";
 
 describe("Pruebas del componente EventCard", () => {
@@ -16,7 +17,9 @@ describe("Pruebas del componente EventCard", () => {
 
   test("debe mostrar correctamente la información del evento", () => {
     render(
-      <EventCard evento={eventoPrueba} onEliminar={() => {}} />
+      <MemoryRouter>
+        <EventCard evento={eventoPrueba} onEliminar={() => {}} />
+      </MemoryRouter>
     );
 
     expect(screen.getByText("Congreso de Tecnología")).toBeInTheDocument();
@@ -27,15 +30,31 @@ describe("Pruebas del componente EventCard", () => {
     expect(screen.getByText("45")).toBeInTheDocument();
   });
 
+  test("debe mostrar el enlace para editar el evento", () => {
+    render(
+      <MemoryRouter>
+        <EventCard evento={eventoPrueba} onEliminar={() => {}} />
+      </MemoryRouter>
+    );
+
+    const enlaceEditar = screen.getByRole("link", {
+      name: "Editar"
+    });
+
+    expect(enlaceEditar).toHaveAttribute("href", "/editar-evento/1");
+  });
+
   test("debe ejecutar la función al eliminar un evento", async () => {
     const usuario = userEvent.setup();
     const funcionEliminar = jest.fn();
 
     render(
-      <EventCard
-        evento={eventoPrueba}
-        onEliminar={funcionEliminar}
-      />
+      <MemoryRouter>
+        <EventCard
+          evento={eventoPrueba}
+          onEliminar={funcionEliminar}
+        />
+      </MemoryRouter>
     );
 
     await usuario.click(

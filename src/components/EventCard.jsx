@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 function EventCard({ evento, onEliminar }) {
   return (
     <div className="card h-100 shadow-sm border-0">
@@ -28,12 +30,21 @@ function EventCard({ evento, onEliminar }) {
           <strong>Participantes:</strong> {evento.inscritos || 0}
         </p>
 
-        <button
-          className="btn btn-outline-danger btn-sm"
-          onClick={() => onEliminar(evento.id)}
-        >
-          Eliminar evento
-        </button>
+        <div className="d-flex gap-2">
+          <Link
+            to={`/editar-evento/${evento.id}`}
+            className="btn btn-outline-primary btn-sm"
+          >
+            Editar
+          </Link>
+
+          <button
+            className="btn btn-outline-danger btn-sm"
+            onClick={() => onEliminar(evento.id)}
+          >
+            Eliminar evento
+          </button>
+        </div>
 
       </div>
     </div>

@@ -1,0 +1,41 @@
+{
+  "eventos": [
+    {
+      "id": 1796798243650,
+      "inscritos": 1,
+      "titulo": "Feria de Innovación 2026",
+      "tipo": "Conferencia",
+      "descripcion": "Presentación de proyectos universitarios.",
+      "fecha": "2026-12-20",
+      "lugar": "Auditorio Central"
+    },
+    {
+      "id": 3,
+      "inscritos": 60,
+      "titulo": "Seminario de Inteligencia Artificial",
+      "tipo": "Seminario",
+      "descripcion": "Aplicaciones de la inteligencia artificial.",
+      "fecha": "20/12/2026",
+      "lugar": "Sala de Conferencias"
+    },
+    {
+      "id": 1796799000001,
+      "inscritos": 45,
+      "titulo": "Congreso de Tecnología",
+      "tipo": "Conferencia",
+      "descripcion": "Innovación y tendencias tecnológicas.",
+      "fecha": "15/12/2026",
+      "lugar": "Auditorio Principal"
+    },
+    {
+      "id": 1796799000002,
+      "inscritos": 30,
+      "titulo": "Taller de Desarrollo Web",
+      "tipo": "Taller",
+      "descripcion": "Aprende sobre React y desarrollo frontend.",
+      "fecha": "18/12/2026",
+      "lugar": "Laboratorio de Informática"
+    }
+  ],
+  "participantes": []
+}
